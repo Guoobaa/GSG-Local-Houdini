@@ -2,7 +2,7 @@
 
 **v1.2.0　/　Windows · Houdini 22　/　中文界面**
 
-选中模型，找到本地材质，点一次「应用到选择」。插件会按贴图文件名识别通道、建立材质节点，再把材质绑定到模型上。只想建节点，就用「导入」。
+选中模型，找到本地材质，点一次「应用到选择」。插件会按贴图文件名识别通道、建立材质节点，再把材质绑定到模型上。只想建材质节点，选一张材质卡，点「创建材质」。
 
 **[下载 GSG Local 1.2.0 安装包](https://github.com/Guoobaa/GSG-Local-Houdini/raw/refs/heads/main/GSG-Local-Houdini-1.2.0.zip)** · ZIP 内含可读 Python 源码和安装说明。无需额外安装 Python。
 
@@ -49,7 +49,7 @@ Studio_Demo/
 
 | 想做什么 | 怎么做 |
 | --- | --- |
-| 只创建，不改当前模型 | 双击卡片、按 Enter 或点「导入」 |
+| 只创建，不改当前模型 | 双击卡片或按 Enter；单选材质时按钮显示「创建材质」，多选时显示「导入」 |
 | 指定创建位置 | 右键材质卡片 → Redshift 或 Karma → 在 /mat 或 /stage 创建 |
 | 在 Solaris 中绑定 | 选择包含目标的 LOP 节点和场景树图元，或在导入设置填写 USD 绑定路径，再点「应用到选择」 |
 | 载入环境光 | 在 HDRI 分类右键卡片 → 用作环境光；Redshift 灯光在 /obj，Karma 灯光在 /stage |
@@ -64,5 +64,5 @@ Studio_Demo/
 - **看不到菜单**：检查 JSON 上面是否多套了一层解压目录，确认找的是当前版本的偏好目录。参考 [SideFX Packages 文档](https://www.sidefx.com/docs/houdini/ref/plugins.html)。
 - **扫描结果是 0**：先只加一个小目录，手动指定「材质」，检查贴图名是否以 `_BaseColor`、`_Roughness`、`_Normal` 等通道名结尾。不要把贴图放进 cache、backup 或 downloads 子目录。
 - **Redshift 按钮是灰色**：当前会话没有加载对应节点。请检查 Houdini 的 Redshift 插件，或选择 Karma。浏览器本身不会安装渲染器。
-- **节点有了但模型没变**：确认选择的是 Geometry / SOP 模型而不是材质节点，并使用「应用到选择」，不是双击导入。
+- **节点有了但模型没变**：确认选择的是 Geometry / SOP 模型而不是材质节点，并使用「应用到选择」（窄窗口显示「应用」），不要点「创建材质」或双击。
 - **卸载**：退出 Houdini，把上述 JSON 和同名文件夹移出 packages。自己的素材目录不要动。个人偏好和预览缓存独立保存在偏好目录下的 `gsg_local` 中。
